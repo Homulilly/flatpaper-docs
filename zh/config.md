@@ -284,7 +284,7 @@ home_hero:
   # image_placeholder: /images/hero-lqip.jpg
   # bio 打字机效果，字段同 footer.typed；sub 为空时回退到 bio。
   typed:
-    enable: true
+    enable: false
   #   source: 1
   #   sub:
   #     - 桃李春风一杯酒，江湖夜雨十年灯
@@ -329,7 +329,7 @@ home_hero:
 - **`image_progressive` & `image_placeholder`（渐进式加载与滚动离场）**：
   - 开启后先铺一层高斯模糊小图（`image_placeholder`，未配置时使用纸面底色），背景大图解码就绪后淡出交接；入场带有缩放淡入，向下滚动时背景照片层会轻微放大并线性渐隐（贴纸与信息卡片不受影响）。
   - 注意：`image_placeholder` 请勿填写随机图接口，否则模糊层预览的会是另一张照片。
-- **`typed`（打字机效果）**：支持与 `footer.typed` 相同的配置字段，接管开屏 `bio` 区域；`sub` 为空时自动回退到 `home_hero.bio` 或 `profile.bio`。
+- **`typed`（打字机效果）**：支持与 `footer.typed` 相同的配置字段，接管开屏 `bio` 区域；`sub` 为空时自动回退到 `home_hero.bio` 或 `profile.bio`。默认关闭（v0.6.0 起），需显式设置 `typed.enable: true` 才会启用。
 - **底部贴纸按钮（`cta_*`）**：
   - 点击会平滑滚入首页内容区（避开顶部导航栏遮挡）；`cta_text` 修改按钮文字，`cta_link` 修改目标锚点。
   - 按钮采用 CSS 绘制的纸片卡片，自动适配暗色模式，且宽度随文字自适应。可通过 [Flatpaper Tools - CTA](https://hexotag.nep.me/cta) 在线预览不同配色与贴纸组合。
@@ -438,15 +438,17 @@ comments:
 # Twikoo（https://twikoo.js.org，需自行部署后端 https://twikoo.js.org/quick-start.html）
 twikoo:
   envId:                                # Twikoo 后端 URL，例如：https://twikoo.example.com
-  # cdn:                                # 可选；覆盖默认 jsDelivr CDN（私有镜像 / 企业 CDN）
+  # cdn:                                # 可选；默认 jsDelivr 的 twikoo@2（跟随 2.x 更新），填完整 URL 可锁定具体版本或换镜像
 
 # Artalk（https://artalk.js.org，需自行部署后端 https://artalk.js.org/guide/deploy.html）
 artalk:
   server:                               # Artalk 后端 URL，例如：https://artalk.example.com
   site:                                 # 站点名（需与 Artalk 后台已注册的站点一致）
-  # cdn_css:                            # 可选；覆盖默认 jsDelivr CSS
-  # cdn_js:                             # 可选；覆盖默认 jsDelivr JS
+  # cdn_css:                            # 可选；默认 jsDelivr 的 artalk@2（跟随 2.x 更新），填完整 URL 可锁定具体版本
+  # cdn_js:                             # 可选；同上，需与 cdn_css 保持同一版本
 ```
+
+前端 SDK 默认从 jsDelivr 加载，并锁定在大版本 2（`twikoo@2`、`artalk@2`），会自动跟随 2.x 的小版本更新。前端版本需要和后端匹配：后端还停在旧的大版本，或想固定到某个具体版本时，在 `cdn`、`cdn_css`、`cdn_js` 里填完整 URL，例如 `https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.all.min.js`。Artalk 的 `cdn_css` 和 `cdn_js` 要保持同一版本。
 
 ### 互动区打赏 (reactions)
 

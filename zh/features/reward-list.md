@@ -1,10 +1,60 @@
 # 赞赏名单 (Reward List)
 
-在「关于页」等独立页面的正文中放入结构化的 `.reward-list` HTML，即可渲染出手账便签风格的赞赏名单卡片。每张卡片都是带和纸胶带、轻微歪斜的彩色纸条，右上角支持展示圆形头像。
+在「关于页」等独立页面的正文中用 `rewardlist` 标签列出赞赏者，即可渲染出手账便签风格的赞赏名单卡片。每张卡片都是带和纸胶带、轻微歪斜的彩色纸条，右上角展示圆形头像。
 
-## HTML 结构示例
+::: tip 版本要求
+`{% rewardlist %}` / `{% rewardlistfrom %}` 标签需要主题 v0.6.0 及以上；更早的版本请使用下方的手写 HTML 结构。
+:::
 
-在 Markdown 页面中直接写入以下 HTML 结构：
+## 标签写法
+
+一行一位，字段用 `|` 分隔，顺序为 `昵称 | 金额 | 日期 | 头像`。只有昵称必填，中间的字段可以留空（`昵称 || 2026-01-01`）：
+
+```markdown
+{% rewardlist %}
+晓美焰 | ¥100 | 2026-08-14
+鹿目圆 | ¥50 | 2026-08-09 | /images/madoka.jpg
+巴麻美
+{% endrewardlist %}
+```
+
+不填头像时，卡片右上角会自动显示昵称首字。
+
+## 从数据文件读取
+
+名单较长时可以放进站点数据文件，用 `rewardlistfrom` 读取。参数是数据路径：第一段是 `source/_data/` 下的文件名，其余是文件内的键（写法与 `stackalbumnav` 相同）。字段为 `name` / `amount` / `date` / `avatar`：
+
+```yaml
+# source/_data/rewards.yml
+list:
+  - name: 晓美焰
+    amount: ¥100
+    date: 2026-08-14
+  - name: 鹿目圆
+    amount: ¥50
+    date: 2026-08-09
+    avatar: /images/madoka.jpg
+```
+
+```markdown
+{% rewardlistfrom rewards.list %}
+```
+
+## 汇总行
+
+两个标签都会在名单下方输出一行汇总（人数与最近的日期）。在标签名或数据路径后加 `nototal` 可以去掉：
+
+```markdown
+{% rewardlist nototal %}
+...
+{% endrewardlist %}
+
+{% rewardlistfrom rewards.list nototal %}
+```
+
+## 手写 HTML 结构
+
+标签输出的就是下面这段结构，所以也可以在 Markdown 页面中直接手写：
 
 ```html
 <div class="reward-list">
