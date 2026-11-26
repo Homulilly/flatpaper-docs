@@ -6,6 +6,26 @@
 
 ## 基础与全局配置
 
+### 界面语言 (language)
+
+主题内置的界面文案（导航标签、搜索状态、分页、无障碍标签等）会根据 Hexo **站点** `_config.yml` 中的 `language` 字段选择语言：
+
+```yaml
+language: zh-CN
+# 或者按优先级排列的列表
+language:
+  - zh-CN
+  - en
+```
+
+- 支持的语言：`zh-CN` 与 `en`。
+- 填写字符串时直接匹配；填写列表时按顺序匹配，第一个受支持的语言生效。
+- `language` 为空、缺失或填写了不受支持的值时，回退到 `zh-CN`。
+
+只有主题自身的界面文案会被翻译，文章内容、站点数据和你自己的配置值保持原样。
+
+主题附带两份示例配置：`_config.yml`（中文注释与默认值）和 `_config.en.yml`（英文注释与默认值），两者键结构完全一致，按站点语言选用其中一份作为 `_config.flatpaper.yml` 的基础即可。
+
 ### 导航菜单 (menu & nav)
 
 ```yaml
@@ -72,10 +92,10 @@ Font Awesome Free 6 图标来自 Fonticons, Inc.，SVG 图标使用 CC BY 4.0；
 ### 站点图标 (favicon)
 
 ```yaml
-favicon: /images/favicon.svg
+favicon: /images/favicon.png
 ```
 
-默认使用主题内置的 svg 图标，设为 `false` 则不输出 `<link rel="icon">`，交给浏览器请求根目录下的 `/favicon.ico`。
+默认使用主题内置的 `/images/favicon.png`，也可以改成站点 `source/` 下的其他图片路径或绝对 URL；设为 `false` 则不输出 `<link rel="icon">`，交给浏览器请求根目录下的 `/favicon.ico`。
 
 ### 背景特效 (background)
 
@@ -327,7 +347,10 @@ home_hero:
 
 - **`mobile_image`（窄屏背景）**：既是开关也可以是图源：`true`（默认）沿用 `image`；`false` 让窄屏回退到纸张背景以保证贴纸清晰；填入一条图片路径（如 `/images/hero-mobile.jpg`）则让窄屏（`≤760px`）单独使用该图片（不参与 `image` 数组随机轮播，适合准备竖版裁切图）。
 - **`image_progressive` & `image_placeholder`（渐进式加载与滚动离场）**：
-  - 开启后先铺一层高斯模糊小图（`image_placeholder`，未配置时使用纸面底色），背景大图解码就绪后淡出交接；入场带有缩放淡入，向下滚动时背景照片层会轻微放大并线性渐隐（贴纸与信息卡片不受影响）。
+  - 开启后先铺一层高斯模糊小图（`image_placeholder`），大图加载完成后照片层在它上方缩放淡入，中途不会露出底色；未配置小图时不渲染模糊层，照片直接在纸面底色上淡入。入场由图片加载完成触发，有缓存时会立刻开始。
+  - 多图随机选图与加载流程由开屏内的一段内联脚本在首帧前完成，不依赖 `main.js`，也不会先请求第一张图再换掉。
+  - 向下滚动时照片固定在视口中，原地放大并逐渐模糊，开屏下缘像幕布一样从它上面收起；照片全程不透明，贴纸与信息卡片不受影响。开启「减少动态效果」（`prefers-reduced-motion`）时不做滚动效果，照片随开屏一起滚走。
+  - 失败即降级：禁用 JS 时直接显示 `image`；图片 404 时撤掉模糊层；请求超过 8 秒仍未完成时先放开照片层，图片到达后再覆盖上去。
   - 注意：`image_placeholder` 请勿填写随机图接口，否则模糊层预览的会是另一张照片。
 - **`typed`（打字机效果）**：支持与 `footer.typed` 相同的配置字段，接管开屏 `bio` 区域；`sub` 为空时自动回退到 `home_hero.bio` 或 `profile.bio`。默认关闭（v0.6.0 起），需显式设置 `typed.enable: true` 才会启用。
 - **底部贴纸按钮（`cta_*`）**：
