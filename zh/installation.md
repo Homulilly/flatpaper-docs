@@ -20,7 +20,27 @@ git clone https://github.com/Homulilly/hexo-theme-flatpaper.git themes/flatpaper
 theme: flatpaper
 ```
 
-## 3. 安装依赖
+## 3. 复制主题配置
+
+在站点根目录执行以下命令，把主题的默认配置复制为站点级的主题配置文件：
+
+```bash
+cp themes/flatpaper/_config.yml _config.flatpaper.yml
+```
+
+Windows 命令提示符（cmd）下使用：
+
+```bat
+copy themes\flatpaper\_config.yml _config.flatpaper.yml
+```
+
+之后在 `_config.flatpaper.yml` 中修改主题配置即可。Hexo 会自动读取站点根目录下的 `_config.flatpaper.yml`，并覆盖主题自带 `_config.yml` 中的同名配置项，这样更新主题时你的配置不会被覆盖。
+
+::: tip 英文站点
+主题还附带英文注释的模板 `_config.en.yml`，键结构与 `_config.yml` 完全一致，可以改为复制它：`cp themes/flatpaper/_config.en.yml _config.flatpaper.yml`。
+:::
+
+## 4. 安装依赖
 
 FlatPaper 主题自身没有额外的 npm 依赖需要安装（除了 Hexo 默认环境），一些额外的功能需要安装相关的 Hexo 插件：
 
@@ -51,7 +71,7 @@ sitemap:
   path: sitemap.xml
 ```
 
-## 4. 本地预览
+## 5. 本地预览
 
 在 Hexo 站点根目录运行以下命令以启动本地服务器：
 

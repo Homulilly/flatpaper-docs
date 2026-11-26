@@ -26,7 +26,25 @@ For an English site, also set the site language so the theme's interface text is
 language: en
 ```
 
-## 3. Install Dependencies
+## 3. Copy the Theme Config
+
+In the site root, copy the theme's config template to a site-level theme config file:
+
+```bash
+cp themes/flatpaper/_config.en.yml _config.flatpaper.yml
+```
+
+In the Windows Command Prompt (cmd), use:
+
+```bat
+copy themes\flatpaper\_config.en.yml _config.flatpaper.yml
+```
+
+Then make your changes in `_config.flatpaper.yml`. Hexo reads `_config.flatpaper.yml` from the site root automatically and lets it override the matching keys in the theme's own `_config.yml`, so updating the theme never overwrites your settings.
+
+`_config.en.yml` is the English template: it has exactly the same keys as `_config.yml`, with English comments and defaults. Copy `_config.yml` instead if you prefer the Chinese comments.
+
+## 4. Install Dependencies
 
 FlatPaper has no npm dependencies of its own beyond a default Hexo setup. Some optional features need the matching Hexo plugins:
 
@@ -57,7 +75,7 @@ sitemap:
   path: sitemap.xml
 ```
 
-## 4. Preview Locally
+## 5. Preview Locally
 
 Run the following command in the Hexo site root to start a local server:
 
